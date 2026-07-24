@@ -1,0 +1,15 @@
+base_config: experiments/normalization_completion/config.yaml
+
+core_conditions:
+  - {dataset: mooc, model: GraphMixer, seeds: [7, 17, 29], role: primary_failure}
+  - {dataset: lastfm, model: GraphMixer, seeds: [17], role: success_control}
+  - {dataset: mooc, model: TGAT, seeds: [17, 29], role: cross_model_failure}
+  - {dataset: mooc, model: DyGFormer, seeds: [29], role: cross_model_failure}
+
+variants:
+  - baseline
+  - fixed_1p1
+  - curriculum_2_to_1p1
+  - curriculum_2_to_1
+  - short_2_to_1p1
+  - curriculum_1p5_to_1p1

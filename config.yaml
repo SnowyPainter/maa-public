@@ -1,0 +1,19 @@
+experiment:
+  seed: 2026
+
+paths:
+  raw_root: data/raw
+  processed_root: data/processed
+  external_root: external
+
+datasets:
+  wikipedia: data/processed/ctdg/wikipedia/events.csv
+  mooc: data/processed/ctdg/mooc/events.csv
+  lastfm: data/processed/ctdg/lastfm/events.csv
+
+models:
+  TGAT: {num_nodes: auto, edge_feat_dim: 1, hidden_dim: 128, time_dim: 32}
+  DyGFormer: {num_nodes: auto, edge_feat_dim: 1, hidden_dim: 128, time_dim: 32, num_layers: 2}
+  GraphMixer: {num_nodes: auto, edge_feat_dim: 1, hidden_dim: 128, time_dim: 32, mixer_layers: 2}
+  CRAFT: {num_nodes: auto, hidden_dim: 172, num_heads: 2, num_layers: 2, max_neighbors: 50}
+  CRAFT-R: {num_nodes: auto, hidden_dim: 172, num_heads: 2, num_layers: 2, max_neighbors: 50, use_repeat_count: true}

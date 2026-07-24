@@ -1,0 +1,36 @@
+experiment:
+  seed: 7
+  device: cuda:0
+  output_root: experiments/ctdg_compression_collision/outputs
+
+training:
+  epochs: 15
+  max_examples: 32768
+  batch_size: 2048
+  learning_rate: 0.001
+  weight_decay: 0.0
+  history_len: 50
+  eval_ratio: 0.3
+  progress: true
+
+probe:
+  trees: 160
+  min_samples_leaf: 8
+  train_ratio: 0.5
+  collision_quantile: 0.95
+
+runs:
+  - {dataset: lastfm, model: TGAT, path: data/processed/ctdg/lastfm/events.csv}
+  - {dataset: lastfm, model: DyGFormer, path: data/processed/ctdg/lastfm/events.csv}
+  - {dataset: lastfm, model: GraphMixer, path: data/processed/ctdg/lastfm/events.csv}
+  - {dataset: mooc, model: TGAT, path: data/processed/ctdg/mooc/events.csv}
+  - {dataset: mooc, model: DyGFormer, path: data/processed/ctdg/mooc/events.csv}
+  - {dataset: mooc, model: GraphMixer, path: data/processed/ctdg/mooc/events.csv}
+  - {dataset: wikipedia, model: TGAT, path: data/processed/ctdg/wikipedia/events.csv}
+  - {dataset: wikipedia, model: DyGFormer, path: data/processed/ctdg/wikipedia/events.csv}
+  - {dataset: wikipedia, model: GraphMixer, path: data/processed/ctdg/wikipedia/events.csv}
+
+models:
+  TGAT: {num_nodes: auto, edge_feat_dim: 1, hidden_dim: 128, time_dim: 32}
+  DyGFormer: {num_nodes: auto, edge_feat_dim: 1, hidden_dim: 128, time_dim: 32, num_layers: 2}
+  GraphMixer: {num_nodes: auto, edge_feat_dim: 1, hidden_dim: 128, time_dim: 32, mixer_layers: 2}

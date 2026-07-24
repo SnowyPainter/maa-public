@@ -1,0 +1,4 @@
+dataset,informative_heldout_rows,actual_equals_source,source_mask_exact,actual_equals_destination,actual_equals_hybrid,hybrid_mask_exact,source_prefix_contamination,actual_full_history
+lastfm,9831,1.0,1.0,0.0,0.0,0.8841419997965619,0.6020750686603601,0.7926965720679483
+mooc,9831,1.0,1.0,0.0,0.0,0.16865018818024616,0.0,0.16865018818024616
+wikipedia,9809,1.0,1.0,0.0,0.002548679783871954,0.44255275767152613,0.13610009154714678,0.35194791984538704

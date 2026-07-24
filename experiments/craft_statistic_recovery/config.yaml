@@ -1,0 +1,57 @@
+experiment:
+  seed: 7
+  device: cuda:0
+  output_root: experiments/craft_statistic_recovery/outputs
+
+training:
+  epochs: 15
+  max_examples: 32768
+  batch_size: 2048
+  learning_rate: 0.001
+  weight_decay: 0.0
+  history_len: 50
+  eval_ratio: 0.3
+  progress: true
+
+probe:
+  train_ratio: 0.5
+  ridge_alpha: 10.0
+  trees: 200
+  min_samples_leaf: 6
+
+runs:
+  - {dataset: lastfm, model: CRAFT, path: data/processed/ctdg/lastfm/events.csv}
+  - {dataset: lastfm, model: CRAFT-R, path: data/processed/ctdg/lastfm/events.csv}
+  - {dataset: mooc, model: CRAFT, path: data/processed/ctdg/mooc/events.csv}
+  - {dataset: mooc, model: CRAFT-R, path: data/processed/ctdg/mooc/events.csv}
+  - {dataset: wikipedia, model: CRAFT, path: data/processed/ctdg/wikipedia/events.csv}
+  - {dataset: wikipedia, model: CRAFT-R, path: data/processed/ctdg/wikipedia/events.csv}
+
+models:
+  TGAT: {num_nodes: auto, edge_feat_dim: 1, hidden_dim: 128, time_dim: 32}
+  DyGFormer: {num_nodes: auto, edge_feat_dim: 1, hidden_dim: 128, time_dim: 32, num_layers: 2}
+  GraphMixer: {num_nodes: auto, edge_feat_dim: 1, hidden_dim: 128, time_dim: 32, mixer_layers: 2}
+  CRAFT:
+    num_nodes: auto
+    hidden_dim: 172
+    num_heads: 2
+    num_layers: 2
+    max_neighbors: 50
+    hidden_dropout: 0.5
+    attention_dropout: 0.5
+    embedding_dropout: 0.1
+    use_position: true
+    use_elapsed_time: true
+    use_repeat_count: false
+  CRAFT-R:
+    num_nodes: auto
+    hidden_dim: 172
+    num_heads: 2
+    num_layers: 2
+    max_neighbors: 50
+    hidden_dropout: 0.5
+    attention_dropout: 0.5
+    embedding_dropout: 0.1
+    use_position: true
+    use_elapsed_time: true
+    use_repeat_count: true
